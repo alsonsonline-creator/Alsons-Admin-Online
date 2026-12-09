@@ -36,17 +36,18 @@
   // Web App URL ng Apps Script (palitan lang dito kung magbago)
   var APP_URL = "https://script.google.com/macros/s/AKfycby7RrYXwiZd5cBGIra1pU86BjP8t7dS9UZrlD-y0xdsJibTJ5qLsqRGdFn4bZJR-k8/exec";
 
+  // Mag-register agad (hindi na hihintayin matapos mag-load ang app)
+  if ('serviceWorker' in navigator) {
+    navigator.serviceWorker.register('sw.js').catch(function () {});
+  }
+
   var f = document.createElement('iframe');
   f.src = APP_URL + (location.search || '') + (location.hash || '');
   f.setAttribute('allow', 'camera; microphone; geolocation; clipboard-read; clipboard-write; fullscreen; autoplay');
   f.setAttribute('allowfullscreen', '');
   document.body.appendChild(f);
 
-  if ('serviceWorker' in navigator) {
-    window.addEventListener('load', function () {
-      navigator.serviceWorker.register('sw.js').catch(function () {});
-    });
-  }
+
 </script>
 <noscript>Kailangan ng JavaScript para mabuksan ang app.</noscript>
 </body>
