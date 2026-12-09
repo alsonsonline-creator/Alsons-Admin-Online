@@ -3,8 +3,29 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1.0,viewport-fit=cover">
-<meta name="theme-color" content="#8B0000">
 <title>ALSON'S TRADING - Lipa City Branch</title>
+
+<!-- Tab icon / favicon -->
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="favicon-32.png">
+<link rel="icon" type="image/png" sizes="48x48" href="favicon-48.png">
+<link rel="shortcut icon" href="favicon.ico">
+
+<!-- iPhone / iPad: Add to Home Screen -->
+<link rel="apple-touch-icon" href="icon-192.png">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Alson's">
+<meta name="apple-mobile-web-app-status-bar-style" content="black-translucent">
+
+<!-- Android / Chrome: Install app -->
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#8B0000">
+
+<!-- Pag shinare ang link -->
+<meta property="og:title" content="ALSON'S TRADING - Lipa City Branch">
+<meta property="og:image" content="icon-512.png">
+
 <style>
   html,body{margin:0;padding:0;height:100%;background:#8B0000;overflow:hidden}
   iframe{position:fixed;inset:0;width:100%;height:100%;border:0;background:#fff}
@@ -16,11 +37,16 @@
   var APP_URL = "https://script.google.com/macros/s/AKfycby7RrYXwiZd5cBGIra1pU86BjP8t7dS9UZrlD-y0xdsJibTJ5qLsqRGdFn4bZJR-k8/exec";
 
   var f = document.createElement('iframe');
-  // ipinapasa ang ?product=... galing sa GitHub link papunta sa app
   f.src = APP_URL + (location.search || '') + (location.hash || '');
   f.setAttribute('allow', 'camera; microphone; geolocation; clipboard-read; clipboard-write; fullscreen; autoplay');
   f.setAttribute('allowfullscreen', '');
   document.body.appendChild(f);
+
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', function () {
+      navigator.serviceWorker.register('sw.js').catch(function () {});
+    });
+  }
 </script>
 <noscript>Kailangan ng JavaScript para mabuksan ang app.</noscript>
 </body>
