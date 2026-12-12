@@ -165,7 +165,10 @@
     transform:translateX(-100%);animation:barShine 1.6s ease-in-out infinite;
   }
   .prog-info{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:clamp(11px,2.2vmin,14px);letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.85)}
-  #statusMsg{transition:opacity .25s ease}
+  .dots{display:flex;gap:7px;align-items:center}
+  .dots i{width:9px;height:9px;border-radius:50%;background:#ffd9a0;box-shadow:0 0 10px rgba(255,170,90,.9);animation:dotBounce 1.2s ease-in-out infinite}
+  .dots i:nth-child(2){animation-delay:.15s}
+  .dots i:nth-child(3){animation-delay:.3s}
   #pct{font-weight:800;color:#ffd9a0;font-variant-numeric:tabular-nums}
 
   @keyframes drift1{to{transform:translate(14vmax,10vmax) scale(1.15)}}
@@ -180,6 +183,7 @@
   @keyframes gloss{0%{transform:translateX(-130%)}45%,100%{transform:translateX(130%)}}
   @keyframes shine{0%{background-position:200% 0}100%{background-position:-200% 0}}
   @keyframes fadeUp{0%{opacity:0;transform:translateY(18px)}100%{opacity:1;transform:translateY(0)}}
+  @keyframes dotBounce{0%,70%,100%{transform:translateY(0) scale(.7);opacity:.45}35%{transform:translateY(-7px) scale(1);opacity:1}}
   @keyframes barShine{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
   @keyframes rise{
     0%{transform:translate(0,0) scale(.5);opacity:0}
@@ -233,7 +237,7 @@
 
   <div class="prog">
     <div class="bar"><div id="barFill"></div></div>
-    <div class="prog-info"><span id="statusMsg">Starting system</span><span id="pct">0%</span></div>
+    <div class="prog-info"><span class="dots"><i></i><i></i><i></i></span><span id="pct">0%</span></div>
   </div>
 </div>
 
@@ -271,20 +275,10 @@
 
   // Progress bar: mabilis sa umpisa, bumabagal papuntang 90%
   var pctEl = document.getElementById('pct');
-  var msgEl = document.getElementById('statusMsg');
-  var MSGS = [[0, 'Starting system'], [25, 'Loading products'], [55, 'Syncing prices'], [80, 'Almost ready']];
-  var curMsg = MSGS[0][1];
-  function setMsg(t) {
-    if (t === curMsg) return;
-    curMsg = t;
-    msgEl.style.opacity = '0';
-    setTimeout(function () { msgEl.textContent = t; msgEl.style.opacity = '1'; }, 220);
-  }
   var progTimer = setInterval(function () {
     progress += (90 - progress) * 0.06;
     barFill.style.width = progress + '%';
     pctEl.textContent = Math.round(progress) + '%';
-    for (var k = MSGS.length - 1; k >= 0; k--) { if (progress >= MSGS[k][0]) { setMsg(MSGS[k][1]); break; } }
   }, 120);
 
   function finishLoading(viaReady) {
@@ -295,7 +289,6 @@
       clearInterval(progTimer);
       barFill.style.width = '100%';
       pctEl.textContent = '100%';
-      setMsg('Ready');
       setTimeout(function () {
         splash.classList.add('hide');
         setTimeout(function () {
