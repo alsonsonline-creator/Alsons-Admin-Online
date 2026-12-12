@@ -78,127 +78,124 @@
     position:fixed;inset:0;z-index:9999;
     display:flex;flex-direction:column;align-items:center;justify-content:center;
     text-align:center;overflow:hidden;
-    padding:env(safe-area-inset-top) 24px env(safe-area-inset-bottom);
-    box-sizing:border-box;
+    padding:env(safe-area-inset-top) 24px env(safe-area-inset-bottom);box-sizing:border-box;
     font-family:"Segoe UI",Roboto,Helvetica,Arial,sans-serif;
-    background:linear-gradient(135deg,#2b0000,#8B0000,#d10000,#8B0000,#2b0000);
-    background-size:300% 300%;
-    animation:bgMove 9s ease infinite;
-    transition:opacity .7s ease, transform .7s ease, visibility .7s;
+    background:radial-gradient(120% 90% at 50% 25%,#b00c18 0%,#70000f 38%,#2a0008 75%,#120004 100%);
+    transition:opacity .8s ease,transform .8s ease,visibility .8s;
   }
-  #splash.hide{opacity:0;transform:scale(1.06);visibility:hidden;pointer-events:none}
-
-  /* glow sa gitna */
-  #splash::before{
-    content:"";position:absolute;width:140vmax;height:140vmax;left:50%;top:50%;
-    transform:translate(-50%,-50%);
-    background:radial-gradient(circle,rgba(255,80,80,.28) 0%,rgba(255,80,80,0) 45%);
-    animation:glow 4s ease-in-out infinite;
-    pointer-events:none;
+  #splash.hide{opacity:0;transform:scale(1.08);visibility:hidden;pointer-events:none}
+  #splash::after{ /* sinag na dumadaan */
+    content:"";position:absolute;inset:0;pointer-events:none;
+    background:linear-gradient(115deg,transparent 40%,rgba(255,255,255,.09) 50%,transparent 60%);
+    transform:translateX(-100%);animation:sweep 5s ease-in-out infinite;
   }
 
-  /* lumulutang na bilog sa background */
-  .bubble{
-    position:absolute;bottom:-60px;border-radius:50%;
-    background:rgba(255,255,255,.12);
-    border:1px solid rgba(255,255,255,.18);
+  .aurora{position:absolute;border-radius:50%;filter:blur(70px);pointer-events:none;will-change:transform}
+  .au1{width:70vmax;height:70vmax;left:-25vmax;top:-30vmax;opacity:.6;background:radial-gradient(circle,#ff3b3b,transparent 65%);animation:drift1 12s ease-in-out infinite alternate}
+  .au2{width:60vmax;height:60vmax;right:-22vmax;bottom:-26vmax;opacity:.45;background:radial-gradient(circle,#ff7a1a,transparent 65%);animation:drift2 14s ease-in-out infinite alternate}
+  .au3{width:45vmax;height:45vmax;left:28%;top:38%;opacity:.5;background:radial-gradient(circle,#d4001f,transparent 65%);animation:drift3 10s ease-in-out infinite alternate}
+
+  .ember{
+    position:absolute;bottom:-20px;border-radius:50%;pointer-events:none;opacity:0;
+    background:radial-gradient(circle,#fff 0%,#ffbf85 40%,rgba(255,90,40,0) 72%);
     animation:rise linear infinite;
-    pointer-events:none;
   }
 
   /* LOGO */
-  .logo-wrap{
+  .stage{
     position:relative;z-index:2;
-    width:clamp(120px,26vmin,200px);height:clamp(120px,26vmin,200px);
+    width:clamp(130px,29vmin,200px);height:clamp(130px,29vmin,200px);
     display:flex;align-items:center;justify-content:center;
-    animation:float 3.2s ease-in-out infinite;
+    animation:float 4s ease-in-out infinite;
   }
-  .logo-wrap::before,.logo-wrap::after{
-    content:"";position:absolute;inset:0;border-radius:50%;
-    border:2px solid rgba(255,255,255,.55);
-    animation:ring 2.6s ease-out infinite;
+  .halo{position:absolute;inset:-30%;border-radius:50%;background:radial-gradient(circle,rgba(255,100,70,.6),rgba(255,100,70,0) 62%);animation:breathe 3s ease-in-out infinite}
+  .orbit2{position:absolute;inset:-13%;border-radius:50%;border:1.5px dashed rgba(255,255,255,.28);animation:spinR 16s linear infinite}
+  .orbit{position:absolute;inset:-5%;border-radius:50%;animation:spin 2.8s linear infinite}
+  .orbit::before{
+    content:"";position:absolute;inset:0;border-radius:50%;padding:3px;
+    background:conic-gradient(from 0deg,rgba(255,255,255,0) 0deg,rgba(255,255,255,0) 110deg,#ff9a4a 250deg,#fff 358deg,rgba(255,255,255,0) 360deg);
+    -webkit-mask:linear-gradient(#000 0 0) content-box,linear-gradient(#000 0 0);
+    -webkit-mask-composite:xor;mask-composite:exclude;
   }
-  .logo-wrap::after{animation-delay:1.3s}
-  .logo{
-    position:relative;width:100%;height:100%;border-radius:50%;
-    background:#fff;object-fit:contain;padding:10%;box-sizing:border-box;
-    box-shadow:0 0 0 6px rgba(255,255,255,.18),0 12px 40px rgba(0,0,0,.45),0 0 60px rgba(255,90,90,.55);
-    animation:popIn .9s cubic-bezier(.2,1.3,.4,1) both;
+  .orbit i{position:absolute;top:-5px;left:50%;width:10px;height:10px;margin-left:-5px;border-radius:50%;background:#fff;box-shadow:0 0 14px 5px rgba(255,190,110,.95)}
+  .logo-disc{
+    position:relative;width:100%;height:100%;border-radius:50%;overflow:hidden;background:#fff;
+    box-shadow:0 0 0 5px rgba(255,255,255,.22),0 14px 44px rgba(0,0,0,.5),0 0 70px rgba(255,80,60,.65);
+    animation:logoIn .7s ease-out both;
   }
+  .logo-disc::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(115deg,transparent 35%,rgba(255,255,255,.8) 50%,transparent 65%);
+    transform:translateX(-130%);animation:gloss 3.4s ease-in-out 1s infinite;
+  }
+  .logo{width:100%;height:100%;object-fit:contain;padding:10%;box-sizing:border-box;display:block}
   #logoFallback{
-    display:none;position:relative;width:100%;height:100%;border-radius:50%;
-    background:#fff;color:#8B0000;font-weight:900;
-    font-size:clamp(52px,12vmin,96px);
-    align-items:center;justify-content:center;
-    box-shadow:0 0 0 6px rgba(255,255,255,.18),0 12px 40px rgba(0,0,0,.45),0 0 60px rgba(255,90,90,.55);
+    display:none;width:100%;height:100%;align-items:center;justify-content:center;
+    color:#8B0000;font-weight:900;font-size:clamp(52px,12vmin,96px);
   }
 
-  /* COMPANY NAME */
+  /* TEXT */
   .name{
-    position:relative;z-index:2;margin:clamp(20px,4.5vmin,40px) 0 0;
-    font-size:clamp(22px,6vmin,48px);font-weight:800;letter-spacing:.12em;
-    background:linear-gradient(90deg,#fff 0%,#ffd9d9 35%,#fff 50%,#ffd9d9 65%,#fff 100%);
-    background-size:200% 100%;
+    position:relative;z-index:2;margin:clamp(24px,5vmin,44px) 0 0;
+    font-size:clamp(24px,6.4vmin,50px);font-weight:900;letter-spacing:.14em;
+    background:linear-gradient(90deg,#fff 0%,#ffd9b0 25%,#fff 50%,#ffd9b0 75%,#fff 100%);
+    background-size:220% 100%;
     -webkit-background-clip:text;background-clip:text;
     -webkit-text-fill-color:transparent;color:transparent;
-    text-shadow:0 4px 20px rgba(0,0,0,.25);
-    animation:shine 3s linear infinite,fadeUp .9s .25s ease both;
+    filter:drop-shadow(0 4px 14px rgba(0,0,0,.45));
+    animation:shine 3.2s linear infinite,fadeUp .9s .3s ease both;
   }
-  .branch{
-    position:relative;z-index:2;margin:8px 0 0;
-    font-size:clamp(13px,2.6vmin,22px);font-weight:600;letter-spacing:.35em;
-    text-transform:uppercase;color:rgba(255,255,255,.85);
-    animation:fadeUp .9s .5s ease both;
-  }
-  .line{
-    position:relative;z-index:2;width:clamp(60px,14vmin,120px);height:3px;margin:14px 0 0;
-    border-radius:3px;background:linear-gradient(90deg,transparent,#fff,transparent);
-    animation:fadeUp .9s .6s ease both;
-  }
+  .branch-row{position:relative;z-index:2;display:flex;align-items:center;gap:14px;margin-top:10px;animation:fadeUp .9s .55s ease both}
+  .branch-row b{display:block;height:2px;width:clamp(26px,9vmin,70px);background:linear-gradient(90deg,transparent,#ffcf8a)}
+  .branch-row b:last-child{transform:scaleX(-1)}
+  .branch{margin:0;font-size:clamp(12px,2.6vmin,20px);font-weight:700;letter-spacing:.38em;text-transform:uppercase;color:#ffe3c2;text-shadow:0 2px 10px rgba(0,0,0,.4)}
+  .tag{position:relative;z-index:2;margin-top:8px;font-size:clamp(10px,2vmin,14px);letter-spacing:.2em;text-transform:uppercase;color:rgba(255,255,255,.6);animation:fadeUp .9s .75s ease both}
 
-  /* PROGRESS BAR */
-  .bar{
-    position:relative;z-index:2;
-    width:min(70vw,320px);height:6px;margin-top:clamp(28px,6vmin,52px);
-    background:rgba(255,255,255,.2);border-radius:6px;overflow:hidden;
-    animation:fadeUp .9s .8s ease both;
-  }
+  /* PROGRESS */
+  .prog{position:relative;z-index:2;width:min(76vw,340px);margin-top:clamp(28px,6vmin,50px);animation:fadeUp .9s .9s ease both}
+  .bar{height:10px;border-radius:10px;background:rgba(0,0,0,.35);border:1px solid rgba(255,255,255,.18);overflow:hidden;box-shadow:inset 0 2px 5px rgba(0,0,0,.5)}
   #barFill{
-    width:0%;height:100%;border-radius:6px;
-    background:linear-gradient(90deg,#ffb3b3,#fff);
-    box-shadow:0 0 12px rgba(255,255,255,.8);
-    transition:width .25s ease;
+    position:relative;width:0%;height:100%;border-radius:10px;overflow:hidden;
+    background:linear-gradient(90deg,#ff3b30,#ff8a3d,#ffe08a);
+    box-shadow:0 0 16px rgba(255,140,60,.9);transition:width .3s ease;
   }
-  .loading-text{
-    position:relative;z-index:2;margin-top:14px;
-    font-size:clamp(12px,2.2vmin,16px);letter-spacing:.2em;text-transform:uppercase;
-    color:rgba(255,255,255,.8);animation:fadeUp .9s 1s ease both;
+  #barFill::after{
+    content:"";position:absolute;inset:0;
+    background:linear-gradient(100deg,transparent 30%,rgba(255,255,255,.7) 50%,transparent 70%);
+    transform:translateX(-100%);animation:barShine 1.6s ease-in-out infinite;
   }
-  .dots span{animation:blink 1.4s infinite both}
-  .dots span:nth-child(2){animation-delay:.2s}
-  .dots span:nth-child(3){animation-delay:.4s}
+  .prog-info{display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-size:clamp(11px,2.2vmin,14px);letter-spacing:.18em;text-transform:uppercase;color:rgba(255,255,255,.85)}
+  #statusMsg{transition:opacity .25s ease}
+  #pct{font-weight:800;color:#ffd9a0;font-variant-numeric:tabular-nums}
 
-  @keyframes bgMove{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
-  @keyframes glow{0%,100%{opacity:.6;transform:translate(-50%,-50%) scale(.9)}50%{opacity:1;transform:translate(-50%,-50%) scale(1.1)}}
-  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-12px)}}
-  @keyframes ring{0%{transform:scale(1);opacity:.8}100%{transform:scale(1.9);opacity:0}}
-  @keyframes popIn{0%{transform:scale(.3) rotate(-90deg);opacity:0}100%{transform:scale(1) rotate(0);opacity:1}}
-  @keyframes fadeUp{0%{opacity:0;transform:translateY(18px)}100%{opacity:1;transform:translateY(0)}}
+  @keyframes drift1{to{transform:translate(14vmax,10vmax) scale(1.15)}}
+  @keyframes drift2{to{transform:translate(-12vmax,-9vmax) scale(1.2)}}
+  @keyframes drift3{to{transform:translate(-8vmax,6vmax) scale(.85)}}
+  @keyframes sweep{0%{transform:translateX(-100%)}60%,100%{transform:translateX(100%)}}
+  @keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-10px)}}
+  @keyframes breathe{0%,100%{opacity:.55;transform:scale(.92)}50%{opacity:1;transform:scale(1.08)}}
+  @keyframes spin{to{transform:rotate(360deg)}}
+  @keyframes spinR{to{transform:rotate(-360deg)}}
+  @keyframes logoIn{from{opacity:0;transform:scale(.88)}to{opacity:1;transform:none}}
+  @keyframes gloss{0%{transform:translateX(-130%)}45%,100%{transform:translateX(130%)}}
   @keyframes shine{0%{background-position:200% 0}100%{background-position:-200% 0}}
-  @keyframes blink{0%,80%,100%{opacity:.2}40%{opacity:1}}
-  @keyframes rise{0%{transform:translateY(0) scale(.6);opacity:0}15%{opacity:1}100%{transform:translateY(-110vh) scale(1.2);opacity:0}}
-
-  /* Para sa mga naka-reduce motion sa phone settings */
-  @media (prefers-reduced-motion:reduce){
-    #splash,#splash::before,.logo-wrap,.logo-wrap::before,.logo-wrap::after,.name,.bubble{animation:none!important}
+  @keyframes fadeUp{0%{opacity:0;transform:translateY(18px)}100%{opacity:1;transform:translateY(0)}}
+  @keyframes barShine{0%{transform:translateX(-100%)}100%{transform:translateX(100%)}}
+  @keyframes rise{
+    0%{transform:translate(0,0) scale(.5);opacity:0}
+    12%{opacity:1}
+    100%{transform:translate(var(--dx,0),-112vh) scale(1.1);opacity:0}
   }
 
-  /* Landscape na maikli ang screen (phone nakahiga) */
+  @media (prefers-reduced-motion:reduce){
+    #splash *,#splash::after{animation:none!important}
+    .ember{display:none}
+  }
   @media (max-height:420px){
-    .logo-wrap{width:90px;height:90px}
-    .name{margin-top:12px;font-size:22px}
-    .bar{margin-top:16px}
-    .loading-text{display:none}
+    .stage{width:84px;height:84px}
+    .name{margin-top:14px;font-size:22px}
+    .tag,.prog-info{display:none}
+    .prog{margin-top:16px}
   }
 </style>
 </head>
@@ -215,17 +212,29 @@
 
 <!-- ===== LOADING SCREEN ===== -->
 <div id="splash">
-  <div class="logo-wrap">
-    <!-- Logo: icon-512.png (palitan ang filename kung iba ang logo mo) -->
-    <img class="logo" src="icon-512.png" alt="Alson's Trading logo"
-         onerror="this.style.display='none';document.getElementById('logoFallback').style.display='flex';">
-    <div id="logoFallback">A</div>
+  <div class="aurora au1"></div>
+  <div class="aurora au2"></div>
+  <div class="aurora au3"></div>
+
+  <div class="stage">
+    <div class="halo"></div>
+    <div class="orbit2"></div>
+    <div class="orbit"><i></i></div>
+    <div class="logo-disc">
+      <img class="logo" src="icon-512.png" alt="Alson's Trading logo"
+           onerror="this.style.display='none';document.getElementById('logoFallback').style.display='flex';">
+      <div id="logoFallback">A</div>
+    </div>
   </div>
+
   <h1 class="name">ALSON'S TRADING</h1>
-  <div class="branch">Lipa City Branch</div>
-  <div class="line"></div>
-  <div class="bar"><div id="barFill"></div></div>
-  <div class="loading-text">Loading<span class="dots"><span>.</span><span>.</span><span>.</span></span></div>
+  <div class="branch-row"><b></b><p class="branch">Lipa City Branch</p><b></b></div>
+  <div class="tag">Appliances &amp; Furniture</div>
+
+  <div class="prog">
+    <div class="bar"><div id="barFill"></div></div>
+    <div class="prog-info"><span id="statusMsg">Starting system</span><span id="pct">0%</span></div>
+  </div>
 </div>
 
 <script>
@@ -247,22 +256,35 @@
   var finished = false;
   var progress = 0;
 
-  // Mga lumulutang na bilog sa background
-  for (var i = 0; i < 14; i++) {
+  // Mga umaangat na kislap sa background
+  for (var i = 0; i < 22; i++) {
     var b = document.createElement('span');
-    var size = 10 + Math.random() * 40;
-    b.className = 'bubble';
+    var size = 3 + Math.random() * 7;
+    b.className = 'ember';
     b.style.width = b.style.height = size + 'px';
     b.style.left = Math.random() * 100 + '%';
-    b.style.animationDuration = (6 + Math.random() * 8) + 's';
-    b.style.animationDelay = (Math.random() * 6) + 's';
+    b.style.setProperty('--dx', (Math.random() * 80 - 40) + 'px');
+    b.style.animationDuration = (5 + Math.random() * 7) + 's';
+    b.style.animationDelay = (-Math.random() * 10) + 's';
     splash.appendChild(b);
   }
 
   // Progress bar: mabilis sa umpisa, bumabagal papuntang 90%
+  var pctEl = document.getElementById('pct');
+  var msgEl = document.getElementById('statusMsg');
+  var MSGS = [[0, 'Starting system'], [25, 'Loading products'], [55, 'Syncing prices'], [80, 'Almost ready']];
+  var curMsg = MSGS[0][1];
+  function setMsg(t) {
+    if (t === curMsg) return;
+    curMsg = t;
+    msgEl.style.opacity = '0';
+    setTimeout(function () { msgEl.textContent = t; msgEl.style.opacity = '1'; }, 220);
+  }
   var progTimer = setInterval(function () {
     progress += (90 - progress) * 0.06;
     barFill.style.width = progress + '%';
+    pctEl.textContent = Math.round(progress) + '%';
+    for (var k = MSGS.length - 1; k >= 0; k--) { if (progress >= MSGS[k][0]) { setMsg(MSGS[k][1]); break; } }
   }, 120);
 
   function finishLoading(viaReady) {
@@ -272,6 +294,8 @@
     setTimeout(function () {
       clearInterval(progTimer);
       barFill.style.width = '100%';
+      pctEl.textContent = '100%';
+      setMsg('Ready');
       setTimeout(function () {
         splash.classList.add('hide');
         setTimeout(function () {
