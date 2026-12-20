@@ -29,7 +29,7 @@
 
 <style>
   html,body{
-    margin:0;padding:0;height:100%;background:#8B0000;
+    margin:0;padding:0;height:100%;background:#120004;
     /* NO-ZOOM */
     touch-action:pan-x pan-y;
     -ms-touch-action:pan-x pan-y;
@@ -37,7 +37,7 @@
     text-size-adjust:100%;
   }
   iframe{
-    position:fixed;inset:0;width:100%;height:100%;border:0;background:#8B0000;
+    position:fixed;inset:0;width:100%;height:100%;border:0;background:#120004;
     touch-action:pan-x pan-y;
   }
 
@@ -254,7 +254,7 @@
   var splash = document.getElementById('splash');
   var barFill = document.getElementById('barFill');
   var MIN_SHOW = 1800;       // pinakamaikling oras na ipapakita ang splash (ms)
-  var LOAD_FALLBACK = 3000;  // kung walang 'ready' signal galing sa system, hintayin ito pagka-load (ms)
+  var LOAD_FALLBACK = 9000;  // failsafe lang kung walang 'ready' signal galing sa system (ms). Karaniwang 'ready' ang nagtatanggal ng splash, kaya walang pulang puwang
   var MAX_WAIT = 20000;      // failsafe: tanggalin ang splash kahit mabagal ang load (ms)
   var startTime = Date.now();
   var finished = false;
